@@ -17,8 +17,8 @@ op i Claude Code i skyen, så du kan bruge det fra Claude-appen på mobilen.
 
 | Fil | Formål |
 | --- | --- |
-| `scripts/cloud-setup.sh` | Miljøets opstartsscript: JDK 25, Ghidra 12.2 (checksum-kontrolleret), `rea-agents` 7.1.0 og REA's skill. |
-| `.mcp.json` | Registrerer REA som MCP-server med stierne til Ghidra og Java. |
+| `scripts/cloud-setup.sh` | Miljøets opstartsscript: JDK 25, Ghidra 12.2, JADX (jadx-headless-mcp 0.8.0), Apktool 3.0.3, `rea-agents` 7.1.0 og REA's skill. Alle downloads er checksum-kontrolleret. |
+| `.mcp.json` | Registrerer REA som MCP-server med stierne til Ghidra, Java, JADX og Apktool. |
 | `.claude/settings.json` | Godkender REA-serveren, så den starter uden spørgsmål. |
 
 Scriptet i repoet er en kopi. Det, der faktisk kører, ligger i
@@ -27,12 +27,19 @@ andet.
 
 ## Begrænsninger
 
-- Ghidra er den eneste decompiler. Hopper, IDA, JADX og Kuna er ikke installeret.
+- Decompilere: Ghidra (programmer og biblioteker) og JADX (Android-apps). Hopper, IDA og Kuna er ikke installeret.
 - Apps på selve telefonen kan ikke undersøges direkte. Filen (fx en APK) skal
   ind i sessionen.
 - Funktioner, der kræver USB (adb) eller en skærm, virker ikke.
 - Websites kan kun analyseres, hvis deres domæner er tilladt i miljøets netværk.
 - Containeren slettes efter sessionen. Gem resultater ved at committe dem.
+
+## Android-apps
+
+Læg APK-filen i `targets/` og spørg fx: *"Brug REA til at undersøge
+targets/app.apk: hvilke tilladelser beder den om, og hvordan logger den ind?"*
+REA læser filen statisk og kører aldrig appen. Apps, der er delt op i flere
+filer (split APK / XAPK / AAB), skal pakkes ud, så basis-APK'en kan vælges.
 
 ## Opdatering
 

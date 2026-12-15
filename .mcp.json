@@ -3,10 +3,14 @@
     "rea": {
       "type": "stdio",
       "command": "rea",
-      "args": ["mcp"],
+      "args": [
+        "mcp"
+      ],
       "env": {
         "GHIDRA_INSTALL_DIR": "/opt/ghidra_12.2_PUBLIC",
-        "JAVA_HOME": "/usr/lib/jvm/java-25-openjdk-amd64"
+        "JAVA_HOME": "/usr/lib/jvm/java-25-openjdk-amd64",
+        "REA_JADX_MCP_JAR": "/opt/rea-tools/jadx-headless-mcp-0.8.0-all.jar",
+        "REA_APKTOOL_COMMAND": "/usr/local/bin/apktool"
       }
     }
   }
